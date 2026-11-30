@@ -16,9 +16,6 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  REVIEWED_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'e7ddf1e5f23a172ab98fdf1b14510919bd34afbe' }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,51 +24,19 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - name: Verify the reviewed parent and source files
-        if: env.REVIEWED_FIX == 'true'
-        run: |
-          set -eu -o pipefail
-          test "$(git rev-parse HEAD^)" = 'e7ddf1e5f23a172ab98fdf1b14510919bd34afbe'
-          changed=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy.yml')
-          test "$changed" = "$(printf '%s\n' README.md e2e/student-merkle.spec.ts src/merkle/merkle.test.ts src/merkle/merkle.ts src/ui/compare.ts src/ui/dom.ts src/ui/nonmembership.ts src/ui/scope.ts)"
-          sha256sum --check <<'SUMS'
-          4f565fda52ebea389ca3a233c6732141425f6e0ca1dae7e0531d1e5a1a53c6c2  README.md
-          3442598bc447e353f3c5123f315f96ea93de2ffcbef222f10a28143c8845ccdc  e2e/student-merkle.spec.ts
-          cb0965867e0936f266766701e985144be141fe37e63927f2ee6f29fbf110bf61  src/merkle/merkle.test.ts
-          15a34c45a641b3316baac9cb2225debc35230233137faf18da9a89ed6f25d256  src/merkle/merkle.ts
-          555b85aa77f4d666cbcdd2be7e3185849afa4c641c23dd5471365896023e05b9  src/ui/compare.ts
-          a6e50761cc2f4ebf3a54a4058e763d340253c5b21f05cc6901381d86ab1a0bde  src/ui/dom.ts
-          966341e9a83c32a5d148204f53c2d890f8e30a6f443c47e2ef64414e79bd7af5  src/ui/nonmembership.ts
-          205d73c50e1361cb5b9db1ec91c36584539872ceebc5289fccd1d6a273977d30  src/ui/scope.ts
-          SUMS
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.REVIEWED_FIX == 'true' && '24.22.3' || '22' }}
+          node-version: 22
           cache: npm
       - run: npm ci
       - name: Unit tests (Vitest, incl. spec KATs)
-        if: env.REVIEWED_FIX != 'true'
         run: npm test
-      - name: Check the CT hash and benign proof cases
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install vitest run src/merkle/merkle.test.ts -t 'RFC 6962 hashing|verifies for|verifies below'
       - name: Build (typecheck gates the build)
         run: npm run build
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
       - name: Accessibility gate (axe-core, WCAG A/AA, both themes)
-        if: env.REVIEWED_FIX != 'true'
         run: npm run test:a11y
-      - name: Check comparison controls and accessibility
-        if: env.REVIEWED_FIX == 'true'
-        run: npx --no-install playwright test --workers=1 e2e/student-merkle.spec.ts
-      - name: Verify the reviewed build checksum
-        if: env.REVIEWED_FIX == 'true'
-        working-directory: dist
-        run: |
-          set -eu -o pipefail
-          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = '1b01f1c7481075785ccb800af0ed90c1e7781bddc52069fffa53dc1517d5b8ff'
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
