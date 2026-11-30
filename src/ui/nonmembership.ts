@@ -151,12 +151,11 @@ export function mountNonMembership(root: HTMLElement): void {
       el(
         'p',
         {},
-        'A Merkle tree proves membership beautifully and proves absence badly. To show that x ',
-        'is missing from a Merkle set you must keep the leaves sorted, then produce inclusion ',
-        'proofs for the two leaves that bracket x and argue they are adjacent — two logarithmic ',
-        'paths, plus the neighbours themselves, plus a total order the set may not naturally ',
-        'have, plus the privacy cost of revealing two real members. The comparison panel ',
-        'measures all of that against the fixed-size pair above.',
+        'This comparison uses a Merkle commitment over sorted leaves. To show absence in the ',
+        'interior, reveal the two adjacent leaves that bracket the target and their inclusion ',
+        'paths. At an edge, reveal only the first or last leaf and its path. This requires a ',
+        'commitment known to be sorted and exposes the neighbours used for the proof. ',
+        'The comparison panel counts what the proof actually contains.',
       ),
       el(
         'p',

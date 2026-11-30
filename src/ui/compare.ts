@@ -2,8 +2,8 @@
  * Accumulator vs Merkle tree — measured, not asserted.
  *
  * The left column is computed from the live accumulator on this page. The right
- * column is computed from a real RFC 6962 sorted-leaf Merkle tree built over the
- * same set, with real inclusion proofs and real absence proofs. Where a number
+ * column uses Certificate Transparency's Merkle hashing and inclusion paths
+ * over the same set and a separate sorted-set absence proof. Where a number
  * is a formula rather than a measurement (the scaling chart beyond a few
  * thousand leaves) the formula is checked against the real implementation first
  * and the panel says so.
@@ -50,7 +50,7 @@ function svg<K extends keyof SVGElementTagNameMap>(
   return node
 }
 
-/** Path length of an RFC 6962 audit path for a tree of n leaves. */
+/** Maximum inclusion-path length for a tree of n leaves. */
 function pathLength(n: number): number {
   return n <= 1 ? 0 : Math.ceil(Math.log2(n))
 }
@@ -133,13 +133,13 @@ export function mountCompare(root: HTMLElement): void {
       why = `Without a setup nobody can subvert, an RSA accumulator is forgeable by whoever generated the modulus — and that is not a residual risk, it is a total break. Proof size stops being the deciding question. Class groups would remove the trapdoor, at a large performance cost and with far less mature implementations.`
     } else if (merkleBytes <= accBytes) {
       head = 'Use a Merkle tree here too.'
-      why = `At ${n.toLocaleString()} certificates a sorted-tree absence proof is ${merkleBytes} bytes against the accumulator's ${accBytes}. The accumulator is not yet buying you anything, and it still costs a ceremony, a number-theoretic assumption and no post-quantum story.`
+      why = `At ${n.toLocaleString()} certificates the modeled two-neighbour absence proof uses ${merkleBytes} bytes against the accumulator's ${accBytes}. In this comparison the accumulator still costs a ceremony, a number-theoretic assumption and no post-quantum story.`
     } else if (bytesPerDay > 50 * 1024 * 1024) {
       head = 'The accumulator has the smaller proof — and the bigger bill.'
-      why = `Its absence proof is ${accBytes} bytes against ${merkleBytes}, a ${(merkleBytes / accBytes).toFixed(1)}× saving per query. But ${churn.label} means roughly ${formatBytes(bytesPerDay)} a day of witness-update traffic, under the model where every holder receives each change. Merkle holders pull a path only when they need one. Batched updates (Boneh–Bünz–Fisch) exist precisely for this.`
+      why = `Its absence proof is ${accBytes} bytes against ${merkleBytes} for the modeled two-neighbour Merkle proof. But ${churn.label} means roughly ${formatBytes(bytesPerDay)} a day of witness-update traffic, under the model where every holder receives each change. Merkle holders pull a path only when they need one. Batched updates (Boneh–Bünz–Fisch) exist precisely for this.`
     } else {
       head = 'Use the accumulator.'
-      why = `At ${n.toLocaleString()} certificates its absence proof is ${accBytes} bytes against ${merkleBytes}, it needs no ordering over the set, and it leaks nothing about other members. Estimated immediate-update traffic is about ${formatBytes(bytesPerDay)} a day at ${churn.label}, which is affordable in this model.`
+      why = `At ${n.toLocaleString()} certificates its absence proof is ${accBytes} bytes against ${merkleBytes} for the modeled two-neighbour Merkle proof, and it needs no ordering over the set. Estimated immediate-update traffic is about ${formatBytes(bytesPerDay)} a day at ${churn.label}, which is affordable in this model.`
     }
 
     add(
@@ -328,7 +328,7 @@ export function mountCompare(root: HTMLElement): void {
       legend,
       el('figcaption', {
         class: 'note',
-        text: `Merkle path length is ⌈log₂ n⌉ × 32 bytes; absence adds a second path plus the two neighbouring entries (~14 bytes each). The formula is checked against the real tree implementation below before it is plotted.`,
+        text: 'The chart uses powers of two, with log₂ n sibling hashes of 32 bytes on each path. It models an interior absence proof with two paths and two 14-byte entries. Actual paths in an unbalanced tree can be shorter.',
       }),
       expert('Show the numbers', el('div', { class: 'tablewrap', tabindex: '0', role: 'group', 'aria-label': 'Proof size table' }, table)),
     )
@@ -354,6 +354,8 @@ export function mountCompare(root: HTMLElement): void {
     const nonWit = nonMembershipWitness(state.params, state.primes, hashToPrime(absent).prime)
     const inc = inclusionProof(sorted, sorted.indexOf(member))
     const abs = absenceProof(sorted, absent)
+    const absenceNeighbours = [abs.left, abs.right].filter((neighbour) => neighbour !== null).length
+    const absenceDetail = absenceNeighbours === 1 ? '1 path + 1 entry' : '2 paths + 2 entries'
 
     const t = (fn: () => unknown, iters = 200): string => {
       const t0 = performance.now()
@@ -371,7 +373,7 @@ export function mountCompare(root: HTMLElement): void {
       [
         'Non-membership proof',
         `${nonMembershipProofBytes(state.params, nonWit)} bytes`,
-        `${absenceProofBytes(abs)} bytes (2 paths + 2 entries)`,
+        `${absenceProofBytes(abs)} bytes (${absenceDetail})`,
       ],
       [
         'Verify membership',
@@ -387,7 +389,7 @@ export function mountCompare(root: HTMLElement): void {
       ['Delete one element', 'recompute over the set, or 1 exponentiation with the trapdoor', 'rebuild the path'],
       ['Cached proofs against the new digest', 'may be stale — refresh for the current set', 'may be stale — refetch a current path'],
       ['Set must be ordered', 'no', 'yes, for absence proofs'],
-      ['What a proof reveals', 'nothing beyond the claim', 'two real members, for every absence proof'],
+      ['What a proof reveals', 'nothing beyond the claim', 'one boundary member or two bracketing members for absence'],
       ['Security assumption', 'Strong RSA', 'collision-resistant hash'],
       ['Trusted setup', 'required — whoever knows p, q forges anything', 'none'],
       ['Post-quantum', 'no — Shor factors N', 'yes, with a suitable hash'],
@@ -435,7 +437,7 @@ export function mountCompare(root: HTMLElement): void {
         ? verdict('ok', 'All four proofs verified', 'the table above is measured from proofs that actually check out')
         : verdict('alarm', 'A proof failed to verify', 'this would be a bug'),
       formulaOk
-        ? verdict('ok', 'Path-length formula confirmed', `⌈log₂ n⌉ matches the real tree at n = ${formulaSizes.join(', ')}`)
+        ? verdict('ok', 'Path-length formula confirmed at the sampled sizes', `⌈log₂ n⌉ matches the real tree at n = ${formulaSizes.join(', ')}`)
         : verdict('alarm', 'Formula mismatch', 'the chart would be wrong'),
     )
   }
@@ -445,9 +447,9 @@ export function mountCompare(root: HTMLElement): void {
     el(
       'ul',
       { class: 'rules' },
-      el('li', {}, 'Proof sizes: the real witnesses, serialised. One group element for membership; a group element plus the reduced Bezout coefficient for absence; ⌈log₂ n⌉ sibling hashes for a Merkle path, doubled plus both neighbouring entries for an absence proof.'),
+      el('li', {}, 'Proof sizes count the actual proof payload. A sorted-tree absence proof includes one neighbour and its path at an edge, or both neighbours and their paths in the interior.'),
       el('li', {}, 'Timings: each verifier run 200 times in this tab and averaged, on the live set. They will differ on your machine — that is the point of measuring rather than quoting.'),
-      el('li', {}, 'The chart plots ⌈log₂ n⌉ × 32 bytes for Merkle paths, and that formula is re-checked against the real tree at n = 8, 64 and 512 every time this panel renders. If it ever disagreed, the line above would say so.'),
+      el('li', {}, 'The path-size formula is checked at n = 8, 64 and 512. The recommendation models a pair of paths at the maximum depth for the chosen size.'),
       el('li', {}, 'The recommendation multiplies the per-change update payload (changed prime + new digest) by holders × changes per day. It assumes immediate delivery to every holder after each change. Batching, on-demand refresh and other constructions change maintenance costs and are out of scope here. See the research note in the living-set panel.'),
     ),
   )
@@ -485,9 +487,9 @@ export function mountCompare(root: HTMLElement): void {
       ),
       el('p', {
         class: 'note',
-        text: 'The Merkle side is a real RFC 6962 implementation with its own unit tests, including a test that a non-adjacent pair of genuine inclusion proofs is rejected as an absence proof.',
+        text: 'The Merkle hash and inclusion path follow RFC 6962, which RFC 9162 supersedes. The sorted-set absence proof is a separate teaching construction. It assumes that the committed leaves are sorted by their UTF-8 bytes.',
       }),
-      refs([SOURCES.rfc6962, SOURCES.bbf]),
+      refs([SOURCES.rfc6962, SOURCES.rfc9162, SOURCES.bbf]),
     ),
   )
 

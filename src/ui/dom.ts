@@ -328,6 +328,12 @@ export const SOURCES = {
     venue: 'RFC 6962',
     href: 'https://www.rfc-editor.org/rfc/rfc6962',
   },
+  rfc9162: {
+    authors: 'B. Laurie, E. Messeri and R. Stradling',
+    title: 'Certificate Transparency Version 2.0',
+    venue: 'RFC 9162',
+    href: 'https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1',
+  },
   fips180: {
     authors: 'NIST',
     title: 'Secure Hash Standard (SHS)',

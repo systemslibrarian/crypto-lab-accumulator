@@ -4,13 +4,11 @@
  *
  * Hashing follows RFC 6962 (Certificate Transparency): leaves are
  * SHA-256(0x00 ‖ entry), internal nodes are SHA-256(0x01 ‖ left ‖ right), and
- * an odd-sized level splits at the largest power of two below n.
+ * a non-leaf subtree splits at the largest power of two below n.
  *
- * Leaves are kept in sorted order, which is the only way a Merkle tree can do
- * non-membership at all: to prove x is absent you exhibit the two *adjacent*
- * leaves that bracket it and prove both are in the tree. That costs two audit
- * paths plus the neighbours' own bytes, it forces a total order on the set, and
- * it leaks two real members to the verifier. The accumulator's answer to the
+ * The classroom absence construction assumes a sorted commitment. An interior
+ * proof reveals the adjacent bracketing leaves and their inclusion paths.
+ * An edge proof reveals one boundary leaf and its path. The accumulator's answer to the
  * same question is one group element and one small integer. That contrast is
  * the point of this file.
  */

@@ -66,8 +66,11 @@ anchor, so any of them can be linked from a class or a slide):
    shortcut — and the results compared.
 7. **Accumulator vs Merkle tree** — describe your deployment (modulus, representative size, set
    size, whether a trusted setup is available, how many witness holders and how much churn) and get
-   a plain recommendation, backed by a measured table against a real RFC 6962 sorted-leaf tree and
-   a scaling chart with the crossover points marked.
+   a plain recommendation, backed by a measured table and a scaling chart. The Merkle hash
+   and inclusion paths follow [RFC 6962 §2.1](https://www.rfc-editor.org/rfc/rfc6962#section-2.1).
+   [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1) supersedes it.
+   The lesson's separate absence proof assumes sorted leaves and reveals one boundary
+   neighbour or two bracketing neighbours with their inclusion paths.
 8. **Forge a proof** — predict which of ten attacks the verifier will accept, *then* reveal. Eight
    fail on the arithmetic. One succeeds because the element map was bypassed. One succeeds because
    the trapdoor exists, and cannot be made to fail.

@@ -44,6 +44,13 @@ describe('RFC 6962 hashing', () => {
     expect(bytesToHex(merkleRoot(['a', 'b', 'c']))).toBe(bytesToHex(expected))
   })
 
+  it('matches an independent RFC 6962 hash for the three classroom entries', () => {
+    const entries = ['cert:SN-0xA31F', 'cert:SN-0xB77C', 'cert:SN-0xC0DE']
+    expect(bytesToHex(merkleRoot(entries))).toBe(
+      'e2e208666e9b5936c22ef5c53c1f857bed0e264bcba6c6a79338d0ddda4bbbf7',
+    )
+  })
+
   it('the root is a fixed 32 bytes regardless of set size', () => {
     for (const n of [1, 7, 64, 500]) {
       const entries = Array.from({ length: n }, (_, i) => `e${String(i).padStart(4, '0')}`)
