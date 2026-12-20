@@ -392,7 +392,7 @@ export function mountCompare(root: HTMLElement): void {
       ['What a proof reveals', 'nothing beyond the claim', 'one boundary member or two bracketing members for absence'],
       ['Security assumption', 'Strong RSA', 'collision-resistant hash'],
       ['Trusted setup', 'required — whoever knows p, q forges anything', 'none'],
-      ['Post-quantum', 'No. Quantum computers exist today, but using Shor’s algorithm at deployed key sizes would take a much larger, fault-tolerant machine.', 'yes, with a suitable hash'],
+      ['Post-quantum', 'No. Quantum computers exist. Fault tolerance limits errors. Q-Day here also requires the capacity to compromise keys of the size used in practice.', 'yes, with a suitable hash'],
     ]
 
     const table = el('table', { class: 'datatable' })
