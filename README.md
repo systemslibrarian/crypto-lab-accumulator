@@ -248,3 +248,14 @@ the real cost of the safe-prime search.
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Original accumulator construction.** Josh Benaloh, Michael de Mare. One-Way Accumulators: A Decentralized Alternative to Digital Signatures. Advances in Cryptology — EUROCRYPT ’93, 1994, pp. 274-285. [doi:10.1007/3-540-48285-7_24](https://doi.org/10.1007/3-540-48285-7_24). The EUROCRYPT ’93 extended abstract in its 1994 proceedings edition.
+- **Merkle-tree comparison.** B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013. [doi:10.17487/RFC6962](https://doi.org/10.17487/RFC6962). The published tree and inclusion-path reference used by the hash-tree comparison.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

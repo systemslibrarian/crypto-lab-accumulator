@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.1007/3-540-48285-7_24",
+    "citation": "Josh Benaloh, Michael de Mare. One-Way Accumulators: A Decentralized Alternative to Digital Signatures. Advances in Cryptology — EUROCRYPT ’93, 1994, pp. 274-285.",
+    "catalogId": "CL15174",
+    "checkedUtc": "2026-12-21",
+    "label": "Original accumulator construction",
+    "note": "The EUROCRYPT ’93 extended abstract in its 1994 proceedings edition."
+  },
+  {
+    "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013.",
+    "doi": "10.17487/RFC6962",
+    "catalogId": "CL30825",
+    "checkedUtc": "2026-12-21",
+    "label": "Merkle-tree comparison",
+    "note": "The published tree and inclusion-path reference used by the hash-tree comparison."
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "checkedUtc": "2026-12-21T14:07:55.049627+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1007/3-540-48285-7_24",
+      "crossrefDoi": "10.1007/3-540-48285-7_24",
+      "title": "One-Way Accumulators: A Decentralized Alternative to Digital Signatures",
+      "authors": [
+        "Josh Benaloh",
+        "Michael de Mare"
+      ],
+      "year": 1994,
+      "crossrefIssued": {
+        "date-parts": [
+          [
+            1994
+          ]
+        ]
+      },
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology — EUROCRYPT ’93",
+      "crossrefPages": "274-285",
+      "officialSource": "https://doi.org/10.1007/3-540-48285-7_24",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-48285-7_24",
+      "catalogId": "CL15174",
+      "catalogRowAtCheck": 39576,
+      "editionNote": "EUROCRYPT ’93 extended abstract in the 1994 proceedings edition. The year follows the publisher’s recommended citation, separately from later online archive dates.",
+      "citation": "Josh Benaloh, Michael de Mare. One-Way Accumulators: A Decentralized Alternative to Digital Signatures. Advances in Cryptology — EUROCRYPT ’93, 1994, pp. 274-285."
+    },
+    {
+      "doi": "10.17487/RFC6962",
+      "crossrefDoi": "10.17487/rfc6962",
+      "title": "Certificate Transparency",
+      "authors": [
+        "B. Laurie",
+        "A. Langley",
+        "E. Kasper"
+      ],
+      "year": 2013,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc6962",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6962",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc6962.txt",
+      "catalogId": "CL30825",
+      "catalogRowAtCheck": 57152,
+      "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013."
+    }
+  ]
+}
