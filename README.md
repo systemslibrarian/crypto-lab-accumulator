@@ -255,6 +255,8 @@ the real cost of the safe-prime search.
 
 - **Original accumulator construction.** Josh Benaloh, Michael de Mare. One-Way Accumulators: A Decentralized Alternative to Digital Signatures. Advances in Cryptology — EUROCRYPT ’93, 1994, pp. 274-285. [doi:10.1007/3-540-48285-7_24](https://doi.org/10.1007/3-540-48285-7_24). The EUROCRYPT ’93 extended abstract in its 1994 proceedings edition.
 - **Merkle-tree comparison.** B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013. [doi:10.17487/RFC6962](https://doi.org/10.17487/RFC6962). The published tree and inclusion-path reference used by the hash-tree comparison.
+- **Dynamic accumulator construction.** Jan Camenisch, Anna Lysyanskaya. Dynamic Accumulators and Application to Efficient Revocation of Anonymous Credentials. CRYPTO 2002, LNCS 2442, pp. 61–76, 2002. [doi:10.1007/3-540-45708-9_5](https://doi.org/10.1007/3-540-45708-9_5). The original dynamic-accumulator construction supplies the update and credential-revocation learning path beyond a static accumulated set. The browser model separately fixes its setup and witness-update conventions.
+- **Universal accumulator and nonmembership proofs.** Jiangtao Li, Ninghui Li, Rui Xue. Universal Accumulators with Efficient Nonmembership Proofs. ACNS 2007, LNCS 4521, pp. 253–269, 2007. [doi:10.1007/978-3-540-72738-5_17](https://doi.org/10.1007/978-3-540-72738-5_17). The universal-accumulator construction is primary reading for succinct nonmembership proofs, complementing the original membership accumulator. The lab’s concrete encoding and setup choices remain separately scoped.
 
 <!-- END GENERATED FURTHER READING -->
 

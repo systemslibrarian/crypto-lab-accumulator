@@ -14,5 +14,21 @@
     "checkedUtc": "2026-12-21",
     "label": "Merkle-tree comparison",
     "note": "The published tree and inclusion-path reference used by the hash-tree comparison."
+  },
+  {
+    "label": "Dynamic accumulator construction",
+    "citation": "Jan Camenisch, Anna Lysyanskaya. Dynamic Accumulators and Application to Efficient Revocation of Anonymous Credentials. CRYPTO 2002, LNCS 2442, pp. 61–76, 2002.",
+    "doi": "10.1007/3-540-45708-9_5",
+    "catalogId": "CL14592",
+    "checkedUtc": "2026-12-22",
+    "note": "The original dynamic-accumulator construction supplies the update and credential-revocation learning path beyond a static accumulated set. The browser model separately fixes its setup and witness-update conventions."
+  },
+  {
+    "label": "Universal accumulator and nonmembership proofs",
+    "citation": "Jiangtao Li, Ninghui Li, Rui Xue. Universal Accumulators with Efficient Nonmembership Proofs. ACNS 2007, LNCS 4521, pp. 253–269, 2007.",
+    "doi": "10.1007/978-3-540-72738-5_17",
+    "catalogId": "CL19824",
+    "checkedUtc": "2026-12-22",
+    "note": "The universal-accumulator construction is primary reading for succinct nonmembership proofs, complementing the original membership accumulator. The lab’s concrete encoding and setup choices remain separately scoped."
   }
 ]

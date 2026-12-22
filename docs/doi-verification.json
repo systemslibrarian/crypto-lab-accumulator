@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:07:55.049627+00:00",
+  "checkedUtc": "2026-12-22T03:33:47.967144+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -45,6 +45,84 @@
       "catalogId": "CL30825",
       "catalogRowAtCheck": 57152,
       "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013."
+    },
+    {
+      "doi": "10.1007/3-540-45708-9_5",
+      "title": "Dynamic Accumulators and Application to Efficient Revocation of Anonymous Credentials",
+      "authors": [
+        "Jan Camenisch",
+        "Anna Lysyanskaya"
+      ],
+      "editors": [],
+      "year": 2002,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Jan Camenisch, Anna Lysyanskaya. Dynamic Accumulators and Application to Efficient Revocation of Anonymous Credentials. CRYPTO 2002, LNCS 2442, pp. 61–76, 2002.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-45708-9_5",
+      "catalogId": "CL14592",
+      "checkedUtc": "2026-12-22T03:33:47.965861+00:00",
+      "crossrefDoi": "10.1007/3-540-45708-9_5",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-45708-9_5",
+      "catalogRowAtCheck": 38658,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.1007/978-3-540-72738-5_17",
+      "title": "Universal Accumulators with Efficient Nonmembership Proofs",
+      "authors": [
+        "Jiangtao Li",
+        "Ninghui Li",
+        "Rui Xue"
+      ],
+      "editors": [],
+      "year": 2007,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Jiangtao Li, Ninghui Li, Rui Xue. Universal Accumulators with Efficient Nonmembership Proofs. ACNS 2007, LNCS 4521, pp. 253–269, 2007.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-540-72738-5_17",
+      "catalogId": "CL19824",
+      "checkedUtc": "2026-12-22T03:33:47.967110+00:00",
+      "crossrefDoi": "10.1007/978-3-540-72738-5_17",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-540-72738-5_17",
+      "catalogRowAtCheck": 44610,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T03:33:47.967140+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/3-540-48285-7_24",
+        "catalogId": "CL15174",
+        "catalogRowAtCheck": 39576,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The EUROCRYPT ’93 extended abstract in its 1994 proceedings edition."
+      },
+      {
+        "doi": "10.17487/RFC6962",
+        "catalogId": "CL30825",
+        "catalogRowAtCheck": 57152,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Catalog title and 2013 year identify Certificate Transparency; column N has no DOI. Reading retains its independently verified RFC 6962 DOI. Work identity only; no PDF equivalence claim.",
+        "selectionReason": "The published tree and inclusion-path reference used by the hash-tree comparison."
+      },
+      {
+        "doi": "10.1007/3-540-45708-9_5",
+        "catalogId": "CL14592",
+        "catalogRowAtCheck": 38658,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The original dynamic-accumulator construction supplies the update and credential-revocation learning path beyond a static accumulated set. The browser model separately fixes its setup and witness-update conventions."
+      },
+      {
+        "doi": "10.1007/978-3-540-72738-5_17",
+        "catalogId": "CL19824",
+        "catalogRowAtCheck": 44610,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The universal-accumulator construction is primary reading for succinct nonmembership proofs, complementing the original membership accumulator. The lab’s concrete encoding and setup choices remain separately scoped."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four relevant catalog DOI readings for accumulators, pairing-based signature constructions and STARK commitment/proof components. Original constructions and security-proof sources selected for named layers. Follow-on or comparison protocols are explicit; no cryptanalytic research, hardness assessment or new scientific acceptance credit."
 }
