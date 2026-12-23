@@ -13,7 +13,7 @@
     "doi": "10.1007/3-540-69053-0_33",
     "catalogId": "CL15247",
     "checkedUtc": "2026-12-23",
-    "note": "Introduces collision-free accumulators, the property the forgery attempts of the Attacks exhibit test; the lab follows it in mapping every element to a prime, the defence that the composite-representative forgery bypasses."
+    "note": "The paper on collision-free accumulators that the Attacks exhibit credits with requiring every element to map to a prime: the reason this lab hashes elements to primes, and the defence the composite-representative forgery bypasses."
   },
   {
     "label": "Dynamic accumulator construction",
@@ -53,7 +53,7 @@
     "doi": "10.1007/978-3-030-26948-7_20",
     "catalogId": "CL4443",
     "checkedUtc": "2026-12-23",
-    "note": "Gives batching techniques for accumulators, with stateless blockchains among its applications; the README credits it with batched witness updates and aggregated proofs, and with moving the construction to class groups, where nobody holds a trapdoor."
+    "note": "Batching techniques for accumulators, with IOPs and stateless blockchains as the applications; four of this lab’s exhibits cite it, the Attacks and Setup exhibits for class groups, where nobody holds a trapdoor."
   },
   {
     "citation": "B. Laurie, A. Langley, E. Kasper. Certificate Transparency. RFC 6962, 2013.",

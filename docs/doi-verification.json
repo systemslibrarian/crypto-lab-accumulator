@@ -205,7 +205,7 @@
       {
         "doi": "10.1007/3-540-69053-0_33",
         "catalogId": "CL15247",
-        "identityStatus": "OpenAlex title and DOI match the Master Catalog row (title before its appended DOI suffix; venue EUROCRYPT 1997). The catalog row has no year or authors; OpenAlex gives 1997 and Niko Barić as first author. OpenAlex has no abstract; the note keeps to the title and the lab’s own README.",
+        "identityStatus": "OpenAlex title and DOI match the Master Catalog row (title before its appended DOI suffix; venue EUROCRYPT 1997). The catalog row has no year or authors; OpenAlex gives 1997 and Niko Barić as first author. OpenAlex has no abstract; the note keeps to the title and to what the lab’s own exhibits cite it for.",
         "selectionReason": "The collision-freeness analysis behind prime representatives, which the composite-representative forgery bypasses."
       },
       {
@@ -223,8 +223,8 @@
       {
         "doi": "10.1007/978-3-030-26948-7_20",
         "catalogId": "CL4443",
-        "identityStatus": "OpenAlex title, DOI and first author Dan Boneh match the Master Catalog row (catalog year 2018 is the ePrint 2018/1188 year; OpenAlex gives the 2019 proceedings). OpenAlex has no abstract; the note keeps to the title and the lab’s own README.",
-        "selectionReason": "The batching and class-group research direction the README names."
+        "identityStatus": "OpenAlex title, DOI and first author Dan Boneh match the Master Catalog row (catalog year 2018 is the ePrint 2018/1188 year; OpenAlex gives the 2019 proceedings). OpenAlex has no abstract; the note keeps to the title and to what the lab’s own exhibits cite it for.",
+        "selectionReason": "The batching and class-group research direction that the Updates, Comparison, Attacks and Setup exhibits cite it for."
       }
     ]
   },
