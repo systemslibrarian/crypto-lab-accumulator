@@ -75,7 +75,7 @@ test.describe('guided revocation story', () => {
     await expect(page.locator('.chip')).toHaveCount(3)
     expect(await page.locator('.digest-hex').first().innerText()).toBe(opening)
 
-    // The presenter control in the navigator does the same from anywhere.
+    // The presenter control under the exhibit strip does the same.
     await page.getByRole('button', { name: 'Build the revocation set' }).click()
     await expect(page.locator('.chip')).toHaveCount(5)
     await page.getByRole('button', { name: 'Reset demo' }).click()
@@ -237,12 +237,20 @@ test.describe('layout', () => {
     expect(box!.y + box!.height).toBeLessThanOrEqual(900)
   })
 
-  test('the first action is within one viewport on a 390px phone', async ({ page }) => {
+  test('the first action is one tap away on a 390px phone', async ({ page }) => {
+    // In the shared Crypto Lab layout the exhibit strip stands between the
+    // hero and the guided demo, and on a phone its grid of cells fills the
+    // first screen. So: the page opens unscrolled with the strip's first cell
+    // fully in view, and that cell, Guided demo, brings the first action fully
+    // into view.
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('.')
-    const box = await page.locator('.btn-tour').boundingBox()
-    expect(box).not.toBeNull()
-    expect(box!.y + box!.height).toBeLessThanOrEqual(844)
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+    const strip = page.getByRole('navigation', { name: 'Exhibits' })
+    await expect(strip.getByRole('link').first()).toBeInViewport({ ratio: 1 })
+    await page.screenshot({ path: `${SHOTS}/mobile-strip.png`, fullPage: false })
+    await strip.getByRole('link', { name: 'Guided demo' }).click()
+    await expect(page.locator('.btn-tour')).toBeInViewport({ ratio: 1 })
     await page.screenshot({ path: `${SHOTS}/mobile-beat0.png`, fullPage: false })
   })
 

@@ -59,8 +59,8 @@ export const NARROW = { width: 380, height: 800 };
  * for several consecutive frames instead.
  *
  * Scroll position is part of "held still" here because this lab scrolls itself.
- * The exhibit navigator's links, its `<select>`, its Reset button and the
- * tour's final "Explore all ten exhibits" all call
+ * The Reset demo button under the exhibit strip and the tour's final "Explore
+ * all ten exhibits" both call
  * `scrollIntoView({ behavior: 'smooth' })`, which is a JS-initiated scroll and
  * therefore keeps animating regardless of the reduced-motion preference — and
  * it does not appear in `document.getAnimations()`. Measuring contrast while
@@ -216,7 +216,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
  * WCAG 1.4.10 (Reflow, AA). axe has no rule for this at all, and this lab is a
  * plausible offender at 380px: it prints 128-hex-digit group elements and
  * 200-digit decimal exponents, a five-track `grid-template-columns: 1fr auto
- * 1fr auto 1fr` tour stage, an eleven-link sticky navigator, two wide data
+ * 1fr auto 1fr` tour stage, an eleven-cell exhibit strip, two wide data
  * tables and a 760-unit-wide SVG chart.
  */
 export async function expectNoHorizontalOverflow(page: Page, label: string): Promise<void> {
@@ -229,8 +229,8 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
     // but is clipped by its scroller and contributes nothing to the document's
     // scroll width — naming it sends you off fixing the wrong element. That
     // cost a run elsewhere in this fleet, and this lab is full of the same
-    // decoy: every `.hexblock`, every `.tablewrap` and `.labnav-scroll` is a
-    // scroller wrapped around content far wider than the viewport by design.
+    // decoy: every `.hexblock` and every `.tablewrap` is a scroller wrapped
+    // around content far wider than the viewport by design.
     const clipped = (el: Element): boolean => {
       // An absolutely positioned box is clipped by its CONTAINING BLOCK, not by
       // the nearest scroller, so skip ancestors that do not establish one.
@@ -288,9 +288,8 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
  *
  * This is the assertion most likely to catch a regression in this lab, because
  * its scrollers only overflow once the content is long enough: a `.hexblock`
- * holding the 512-bit digest overflows at every width, but `.labnav-scroll`
- * overflows only on a narrow viewport, and `.hexblock-tall` around the exponent
- * u only once enough elements have been multiplied in.
+ * holding the 512-bit digest overflows at every width, but `.hexblock-tall`
+ * around the exponent u only once enough elements have been multiplied in.
  */
 export async function expectScrollersReachable(page: Page, label: string): Promise<void> {
   const unreachable = await page.evaluate(() => {
@@ -801,21 +800,17 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
     await scanAt(`expert disclosure ${i + 1} of ${total} open`);
   }
 
-  // ── The exhibit navigator, in whichever form this viewport shows ─────────
-  const menu = page.locator('.labnav-select');
-  if (await menu.isVisible()) {
-    await menu.selectOption('compare');
-    await scanAt('navigator — comparison reached through the narrow-viewport menu');
-  } else {
-    await page.locator('.labnav-link[href="#compare"]').click();
-    await expect(page.locator('.labnav-link.is-current')).toBeVisible();
-    await scanAt('navigator — comparison link followed, current link marked');
-  }
+  // ── The exhibit strip: one row on a desktop, a grid of cells on a phone ──
+  // The same links at every width (the narrow-viewport <select> is gone), so
+  // both viewports follow the comparison link and scan the marked cell.
+  await page.locator('.labnav-link[href="#compare"]').click();
+  await expect(page.locator('.labnav-link.is-current')).toBeVisible();
+  await scanAt('exhibit strip — comparison link followed, current cell marked');
 
   await byName('Reset demo').click();
   await expect(page.locator('.setitem')).toHaveCount(3);
   await expect(page.locator('.tour-eyebrow')).toHaveText('Guided demo · 1 / 5');
-  await scanAt('lab reset from the navigator');
+  await scanAt('lab reset from under the exhibit strip');
 
   reportCollected();
 }

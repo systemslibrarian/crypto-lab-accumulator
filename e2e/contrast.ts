@@ -11,7 +11,7 @@ import type { Page } from '@playwright/test';
  *    surfaces: the guided-tour stage is a `linear-gradient(160deg,
  *    color-mix(in oklab, var(--accent) 11%, var(--surface)), var(--surface)
  *    62%)`, its three stage columns are `color-mix(… var(--surface-2) 78%,
- *    transparent)` painted over that gradient, the sticky exhibit navigator and
+ *    transparent)` painted over that gradient, a hovered exhibit-strip cell and
  *    the comparison panel's recommendation card are each their own
  *    `color-mix`, and the hero's "why it matters" aside is `color-mix(in oklab,
  *    var(--accent) 6%, transparent)` — a translucent tint whose real backdrop
@@ -50,11 +50,10 @@ import type { Page } from '@playwright/test';
  *  - TEXT SCROLLED OUT OF A CLIPPING ANCESTOR PAINTS NOTHING. This page is full
  *    of them: every `.hexblock` is an `overflow-x: auto` box around a 128-hex-
  *    digit group element, `.hexblock-tall` adds `overflow-y: auto` over a
- *    9rem cap on the 200-plus-digit exponent u, every `.tablewrap` scrolls the
- *    comparison and prediction tables sideways, and `.labnav-scroll` scrolls
- *    the eleven exhibit links. Content scrolled past those boxes is not dimmed
- *    or partly drawn — it is absent from the frame, and asking what colour it
- *    sits on has no answer. Its rect is still outside every ancestor's box, so
+ *    9rem cap on the 200-plus-digit exponent u, and every `.tablewrap` scrolls
+ *    the comparison and prediction tables sideways. Content scrolled past
+ *    those boxes is not dimmed or partly drawn — it is absent from the frame,
+ *    and asking what colour it sits on has no answer. Its rect is still outside every ancestor's box, so
  *    the ancestor walk would find nothing behind it and fall through to white,
  *    inventing a failure. Skip it, and rely on the content that IS in view,
  *    which is measured for real.
@@ -102,7 +101,7 @@ export async function auditContrast(page: Page): Promise<ContrastFailure[]> {
      * Resolve ANY CSS colour to straight-alpha sRGB via a 1×1 canvas.
      *
      * A hand-rolled `rgba()` regex is not enough here: every tinted surface on
-     * this page — the tour stage, its columns, the exhibit navigator, the
+     * this page — the tour stage, its columns, a hovered exhibit-strip cell, the
      * recommendation card, the hero aside, the shared top bar's `--cl-ink` —
      * is authored with `color-mix()`, and Chromium reports that to
      * `getComputedStyle` unchanged rather than converting it to sRGB. A
@@ -415,8 +414,8 @@ export async function auditContrast(page: Page): Promise<ContrastFailure[]> {
      * An `overflow: auto` container paints only what falls inside that box.
      * Content scrolled beyond it is not dimmed or partly drawn — it is absent
      * from the frame, and asking what colour it sits on has no answer. Here
-     * that is every `.hexblock` (and the taller `.hexblock-tall`), every
-     * `.tablewrap`, and `.labnav-scroll`.
+     * that is every `.hexblock` (and the taller `.hexblock-tall`) and every
+     * `.tablewrap`.
      */
     const clippers = Array.from(document.querySelectorAll('body *')).filter((el) => {
       const cs = styleOf(el);
@@ -575,8 +574,9 @@ export async function auditContrast(page: Page): Promise<ContrastFailure[]> {
      * stricter than axe on decorative content. Honour the same boundary. Without
      * it, the `aria-hidden` decoration this lab carries — every `.verdict-icon`
      * glyph, the `→` between the tour's stage columns, the `·` separator in the
-     * navigator's status line, the digit inside each tour dot (whose accessible
-     * name is a sibling `.sr-only` span), and the shared header's hamburger and
+     * lab-state line under the exhibit strip, the number in each strip cell,
+     * the digit inside each tour dot (whose accessible name is a sibling
+     * `.sr-only` span), and the shared header's hamburger and
      * GitHub marks — would be measured as if each took its element's declared
      * `color`. Note the boundary cuts both ways and
      * is a known gap: text that is `aria-hidden` but still painted is skipped by

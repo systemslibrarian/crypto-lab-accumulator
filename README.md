@@ -43,7 +43,7 @@ simulation. Beats are re-entered by replay rather than undo, so Back, Restart an
    set → digest → proof stage carries the state throughout, with each proof stamped with the digest
    version it was minted against.
 
-Then the full lab, reachable from the sticky exhibit navigator (every section keeps a plain `#id`
+Then the full lab, reachable from the numbered exhibit strip (every section keeps a plain `#id`
 anchor, so any of them can be linked from a class or a slide):
 
 1. **What is an accumulator?** — a plain-language on-ramp with no maths, plus a glossary of every
@@ -101,12 +101,13 @@ systems proving a credential is not revoked.
 
 **<https://systemslibrarian.github.io/crypto-lab-accumulator/>**
 
-The guided demo is the first thing on the page and the first control is on screen without
-scrolling, on desktop and on a 390px phone. Jump straight to any beat with
+The guided demo is the first exhibit, right after the exhibit strip. On a desktop its first
+control is on screen without scrolling; on a 390px phone the strip fills the first screen and its
+first cell brings that control into view. Jump straight to any beat with
 `?tour=revocation&step=3`, or to any exhibit with its anchor (`#compare`, `#forge`, …). A
-persistent **Reset demo** control in the navigator restores the deterministic starting set,
-parameters and digest from anywhere on the page, so the story can be rehearsed and repeated
-without hunting for the set editor.
+**Reset demo** control under the exhibit strip restores the deterministic starting set,
+parameters and digest, so the story can be rehearsed and repeated without hunting for the set
+editor.
 
 Beyond the tour you can step the accumulation one exponentiation at a time, build and verify both
 kinds of witness, watch cached proofs go stale and repair them, predict and then run ten forgery
@@ -205,8 +206,9 @@ npm run test:flow      # just the functional flow, for a faster loop
   - **12 functional tests** that protect the golden flow for its *meaning* rather than incidentally
     as axe setup: the four beats against the real verifier, replay determinism, the deep link,
     public witness repair, the attack reveal, the recommendation changing when no trusted setup is
-    available, explicit layout assertions (first action on screen at 1440×900 and at 390×844, no
-    horizontal overflow at 320, 390, 768 or 1440 px), and a **size-honesty gate**: no readout that
+    available, explicit layout assertions (first action on screen at 1440×900 and one tap away
+    through the exhibit strip at 390×844, no horizontal overflow at 320, 390, 768 or 1440 px), and
+    a **size-honesty gate**: no readout that
     would change at production parameters may ship without the `TOY` marker, and every panel that
     reports a size must state what it would be in production.
 
@@ -235,12 +237,6 @@ All timings on the shipped 512-bit modulus with 64-bit representatives, measured
 A realistic 3072-bit modulus is roughly two hundred times slower per exponentiation, which is why
 the shipped parameters are a toy. The panel that generates parameters in your browser lets you feel
 the real cost of the safe-prime search.
-
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
 
 ## Further reading
 
@@ -271,3 +267,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Factor Forge](https://systemslibrarian.github.io/crypto-lab-factor-forge/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
