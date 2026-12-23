@@ -84,6 +84,86 @@
       "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-540-72738-5_17",
       "catalogRowAtCheck": 44610,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.1007/3-540-69053-0_33",
+      "title": "Collision-Free Accumulators and Fail-Stop Signature Schemes Without Trees",
+      "authors": [
+        "Niko Barić",
+        "Birgit Pfitzmann"
+      ],
+      "year": 1997,
+      "venue": "Advances in Cryptology — EUROCRYPT ’97",
+      "pages": "480–494",
+      "catalogId": "CL15247",
+      "citation": "Niko Barić, Birgit Pfitzmann. Collision-Free Accumulators and Fail-Stop Signature Schemes Without Trees. EUROCRYPT 1997, pp. 480–494, 1997.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-69053-0_33"
+    },
+    {
+      "doi": "10.1007/3-540-45539-6_1",
+      "title": "Factorization of a 512-Bit RSA Modulus",
+      "authors": [
+        "Stefania Cavallar",
+        "Bruce Dodson",
+        "Arjen K. Lenstra",
+        "Walter M. Lioen",
+        "Peter L. Montgomery",
+        "Brian Murphy",
+        "Herman te Riele",
+        "Karen Aardal",
+        "Jeff Gilchrist",
+        "Gérard Guillerm",
+        "Paul C. Leyland",
+        "Joël Marchand",
+        "François Morain",
+        "Alec Muffett",
+        "Chris Putnam",
+        "Craig Putnam",
+        "Paul Zimmermann"
+      ],
+      "year": 2000,
+      "venue": "Advances in Cryptology — EUROCRYPT 2000",
+      "pages": "1–18",
+      "catalogId": "CL16314",
+      "citation": "Stefania Cavallar, Bruce Dodson, Arjen K. Lenstra, Walter M. Lioen, Peter L. Montgomery, Brian Murphy, Herman te Riele, et al. Factorization of a 512-Bit RSA Modulus. EUROCRYPT 2000, pp. 1–18, 2000.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45539-6_1"
+    },
+    {
+      "doi": "10.1007/978-3-642-32009-5_37",
+      "title": "Public Keys",
+      "authors": [
+        "Arjen K. Lenstra",
+        "James P. Hughes",
+        "Maxime Augier",
+        "Joppe W. Bos",
+        "Thorsten Kleinjung",
+        "Christophe Wachter"
+      ],
+      "year": 2012,
+      "venue": "Advances in Cryptology — CRYPTO 2012",
+      "pages": "626–642",
+      "catalogId": "CL16265",
+      "citation": "Arjen K. Lenstra, James P. Hughes, Maxime Augier, Joppe W. Bos, Thorsten Kleinjung, Christophe Wachter. Public Keys. CRYPTO 2012, pp. 626–642, 2012.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-32009-5_37"
+    },
+    {
+      "doi": "10.1007/978-3-030-26948-7_20",
+      "title": "Batching Techniques for Accumulators with Applications to IOPs and Stateless Blockchains",
+      "authors": [
+        "Dan Boneh",
+        "Benedikt Bünz",
+        "Ben Fisch"
+      ],
+      "year": 2019,
+      "venue": "Advances in Cryptology — CRYPTO 2019",
+      "pages": "561–586",
+      "catalogId": "CL4443",
+      "citation": "Dan Boneh, Benedikt Bünz, Ben Fisch. Batching Techniques for Accumulators with Applications to IOPs and Stateless Blockchains. CRYPTO 2019, pp. 561–586, 2019.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-26948-7_20"
     }
   ],
   "catalogSelection": {
@@ -121,6 +201,30 @@
         "catalogReviewStatusAtCheck": "Reviewed",
         "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
         "selectionReason": "The universal-accumulator construction is primary reading for succinct nonmembership proofs, complementing the original membership accumulator. The lab’s concrete encoding and setup choices remain separately scoped."
+      },
+      {
+        "doi": "10.1007/3-540-69053-0_33",
+        "catalogId": "CL15247",
+        "identityStatus": "OpenAlex title and DOI match the Master Catalog row (title before its appended DOI suffix; venue EUROCRYPT 1997). The catalog row has no year or authors; OpenAlex gives 1997 and Niko Barić as first author. OpenAlex has no abstract; the note keeps to the title and the lab’s own README.",
+        "selectionReason": "The collision-freeness analysis behind prime representatives, which the composite-representative forgery bypasses."
+      },
+      {
+        "doi": "10.1007/3-540-45539-6_1",
+        "catalogId": "CL16314",
+        "identityStatus": "OpenAlex title, year 2000 and first author Stefania Cavallar match the Master Catalog row. The note follows the abstract of the same paper in the Delft University of Technology repository, as OpenAlex lists it.",
+        "selectionReason": "Factoring at this lab’s 512-bit modulus size, the attack that hands anyone the trapdoor."
+      },
+      {
+        "doi": "10.1007/978-3-642-32009-5_37",
+        "catalogId": "CL16265",
+        "identityStatus": "OpenAlex title, year 2012 and first author Arjen K. Lenstra match the Master Catalog row. The note follows the abstract of the same paper’s report version, Ron was wrong, Whit is right, as OpenAlex lists it.",
+        "selectionReason": "Deployed RSA moduli that offered no security because key generation repeated random choices; the parameter-generation risk of the Setup exhibit."
+      },
+      {
+        "doi": "10.1007/978-3-030-26948-7_20",
+        "catalogId": "CL4443",
+        "identityStatus": "OpenAlex title, DOI and first author Dan Boneh match the Master Catalog row (catalog year 2018 is the ePrint 2018/1188 year; OpenAlex gives the 2019 proceedings). OpenAlex has no abstract; the note keeps to the title and the lab’s own README.",
+        "selectionReason": "The batching and class-group research direction the README names."
       }
     ]
   },
