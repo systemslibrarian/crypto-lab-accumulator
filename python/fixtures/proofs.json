@@ -1,0 +1,16 @@
+{
+ "about": "Proofs with answers worked out by hand from the two equations of the verifier, w^e = A and A^a * d^x = g. The page and the kit both have to reproduce them.",
+ "set": ["cert:SN-0xA31F", "cert:SN-0xB77C", "cert:SN-0xC0DE", "cert:SN-0xE1F0"],
+ "cases": [
+  {"why": "Honest membership proof: w leaves out exactly the prime of the element.", "case": {"claim": "member", "element": ["cert:SN-0xA31F"], "maker": "product", "uses": ["cert:SN-0xB77C", "cert:SN-0xC0DE", "cert:SN-0xE1F0"], "changed": false}, "accepted": true},
+  {"why": "The digest itself as w: w already holds every prime of the set, and e adds one more.", "case": {"claim": "member", "element": ["cert:SN-0xD4A9"], "maker": "product", "uses": ["cert:SN-0xA31F", "cert:SN-0xB77C", "cert:SN-0xC0DE", "cert:SN-0xE1F0"], "changed": false}, "accepted": false},
+  {"why": "The honest w of A31F shown for another element: the prime of A31F is missing and a foreign one is added.", "case": {"claim": "member", "element": ["cert:SN-0xD4A9"], "maker": "product", "uses": ["cert:SN-0xB77C", "cert:SN-0xC0DE", "cert:SN-0xE1F0"], "changed": false}, "accepted": false},
+  {"why": "A composite number: its two primes are the two that w leaves out, so the equation is true although nothing with this number was ever added.", "case": {"claim": "member", "element": ["cert:SN-0xA31F", "cert:SN-0xB77C"], "maker": "product", "uses": ["cert:SN-0xC0DE", "cert:SN-0xE1F0"], "changed": false}, "accepted": true},
+  {"why": "An honest proof with one changed bit.", "case": {"claim": "member", "element": ["cert:SN-0xA31F"], "maker": "product", "uses": ["cert:SN-0xB77C", "cert:SN-0xC0DE", "cert:SN-0xE1F0"], "changed": true}, "accepted": false},
+  {"why": "Random numbers a and d for a revoked certificate.", "case": {"claim": "absent", "element": ["cert:SN-0xA31F"], "maker": "guess", "uses": [], "changed": false}, "accepted": false},
+  {"why": "The trapdoor gives a proof of absence for a revoked certificate.", "case": {"claim": "absent", "element": ["cert:SN-0xA31F"], "maker": "trapdoor", "uses": ["cert:SN-0xA31F", "cert:SN-0xB77C", "cert:SN-0xC0DE", "cert:SN-0xE1F0"], "changed": false}, "accepted": true},
+  {"why": "The trapdoor was used on the digest of an older set without C0DE.", "case": {"claim": "member", "element": ["cert:SN-0xD4A9"], "maker": "trapdoor", "uses": ["cert:SN-0xA31F", "cert:SN-0xB77C", "cert:SN-0xE1F0"], "changed": false}, "accepted": false},
+  {"why": "Honest proof of absence for today's set.", "case": {"claim": "absent", "element": ["cert:SN-0xD4A9"], "maker": "bezout", "uses": ["cert:SN-0xA31F", "cert:SN-0xB77C", "cert:SN-0xC0DE", "cert:SN-0xE1F0"], "changed": false}, "accepted": true},
+  {"why": "Honest proof of absence from the time before this certificate was revoked.", "case": {"claim": "absent", "element": ["cert:SN-0xC0DE"], "maker": "bezout", "uses": ["cert:SN-0xA31F", "cert:SN-0xB77C", "cert:SN-0xE1F0"], "changed": false}, "accepted": false}
+ ]
+}

@@ -167,7 +167,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // `#exhibits`, and it computes the digest and both held witnesses on load —
   // so unlike most labs in this fleet there IS real content at first paint.
   await expect(page.locator('#exhibits .panel')).toHaveCount(10);
-  await expect(page.locator('.labnav-link')).toHaveCount(11);
+  await expect(page.locator('.labnav-link')).toHaveCount(12);
 
   // The guided tour, on its opening beat with nothing performed yet.
   await expect(page.locator('.tour-eyebrow')).toHaveText('Guided demo · 1 / 5');
@@ -216,7 +216,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
  * WCAG 1.4.10 (Reflow, AA). axe has no rule for this at all, and this lab is a
  * plausible offender at 380px: it prints 128-hex-digit group elements and
  * 200-digit decimal exponents, a five-track `grid-template-columns: 1fr auto
- * 1fr auto 1fr` tour stage, an eleven-cell exhibit strip, two wide data
+ * 1fr auto 1fr` tour stage, a twelve-cell exhibit strip, two wide data
  * tables and a 760-unit-wide SVG chart.
  */
 export async function expectNoHorizontalOverflow(page: Page, label: string): Promise<void> {

@@ -77,6 +77,30 @@ anchor, so any of them can be linked from a class or a slide):
 9. **The parameters — and who holds the keys to them** — the modulus, generator and both safe
    primes, plus a real in-browser safe-prime search with a live candidate counter.
 10. **What is real here, and what is not** — the honest-scoping panel, with sources.
+11. **Challenge** — write a Python program that predicts which proofs the verifier accepts.
+
+## Challenge: Which Proofs Pass?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-accumulator/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| the certificates in the set today, and eight proofs, each with its claim, its element, how it was made, the names that went into it and whether one bit was changed | a list of eight answers: `True` if the verifier accepts the proof, and `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then makes every proof with the accumulator functions of this page and hands it to the page's own verifier, with today's digest.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It asks whether the primes in the proof fit exactly today's digest. |
+| The starter, which answers `False` for everything | none | In every game three to five proofs are accepted. |
+| A program that expects the verifier to check for primes | none | In every game a product of two primes passes as one element. |
+| The best guess without the facts | 1 in 182 | The answers are drawn first, and the 182 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The exhibit "Forge a proof" lets students guess ten fixed attacks. This game keeps those attacks and changes what decides the outcome: which primes went into a proof, and for which digest it was made.
+
+The rules of the game are in `src/challenge/which-proofs-pass.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `accumulator-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -171,7 +195,7 @@ npm run dev            # http://localhost:5173/crypto-lab-accumulator/
 Other scripts:
 
 ```bash
-npm test               # unit tests + known-answer tests
+npm test               # the Python kit's tests, then unit tests + known-answer tests
 npm run build          # typecheck, then production build into dist/
 npm run preview        # serve the production build on port 4295
 npm run test:a11y      # full browser gate: axe WCAG 2.1 A/AA + the functional flow
@@ -180,7 +204,7 @@ npm run test:flow      # just the functional flow, for a faster loop
 
 ## Build & Verify
 
-- **116 unit tests** across 8 files, all colocated in `src/` as `*.test.ts`.
+- **130 unit tests** across 10 files, all colocated in `src/` as `*.test.ts`.
 - **53 known-answer vectors** in `src/fixtures/kat.json`, covering SHA-256 (FIPS 180-4 published
   digests), modular exponentiation, extended Euclid, hash-to-prime, and a full end-to-end
   accumulator instance with its membership and non-membership witnesses.
@@ -220,6 +244,13 @@ npm run test:flow      # just the functional flow, for a faster loop
 ```bash
 npm test && npm run build && npm run test:a11y
 ```
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Performance
 

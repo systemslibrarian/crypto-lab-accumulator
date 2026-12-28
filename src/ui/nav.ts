@@ -2,7 +2,7 @@
  * Exhibit strip — orientation for the full lab, in the shared Crypto Lab layout.
  *
  * The page is long on purpose: ten exhibits after the guided demo, each of
- * which is the whole story for somebody. This is the map: one numbered cell
+ * which is the whole story for somebody, and then the Challenge. This is the map: one numbered cell
  * per exhibit, one row on a desktop and a grid on a phone, never a sideways
  * scroller. It marks the exhibit you are reading and carries the presenter
  * controls (lab state and reset) just below it.
@@ -31,6 +31,7 @@ export const SECTIONS: readonly NavSection[] = [
   { id: 'forge', label: 'Attacks' },
   { id: 'setup', label: 'Setup' },
   { id: 'scope', label: 'Scope' },
+  { id: 'challenge', label: 'Challenge' },
 ]
 
 export function mountNav(host: HTMLElement): void {
