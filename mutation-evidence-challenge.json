@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T01:24:31.072Z",
+  "recordedAt": "2026-12-28T15:41:50.814Z",
   "testFile": "src/challenge",
   "sourceSha256": "23abdc709a30ae5c2b80f312e1e3bbc5152c5e803c408f16bb96a8d8c9f12561",
-  "baselineArtifactSha256": "8fbd9fa2ad7e6244abe413243bf09c68c0679733ca37c7b755cd1cff152f370f",
-  "restoredArtifactSha256": "8fbd9fa2ad7e6244abe413243bf09c68c0679733ca37c7b755cd1cff152f370f",
+  "baselineArtifactSha256": "00e088d864f68125be22951af43b60aaa126b5d119ea1af6aed6e98c3db33ef2",
+  "restoredArtifactSha256": "00e088d864f68125be22951af43b60aaa126b5d119ea1af6aed6e98c3db33ef2",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "a2c6f2dbc7fa56f4e698ddb22b51e10a4f8a3991d446730834f8614d54e1f5a3",
+      "artifactSha256": "f3eecad2256198941a688cb348ee23e56bdfba626ef0ebd7114b92d8e65f81f1",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "a8608ab11a149f055736ad5d17b805ac5b5b2968819b8b927e6c22761960ef84",
+      "artifactSha256": "635ab6cf49d6f049bab258389ce807a8b39bb4ab5baf6bb569db29019c3c31f1",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "the verifier gets the digest that the proof was made for",
       "file": "src/challenge/which-proofs-pass.ts",
-      "artifactSha256": "2cfec31bffee64ea473ff19c1dcf79ef5b0d120e49e082f65bbb6ed8354ceabd",
+      "artifactSha256": "2317b77851ce7853078ae655ca1d7acd8e3ec9aad40a49a08a955f9c2717cfb7",
       "failedTest": "reproduces every proof that was worked out by hand, with the real verifier"
     },
     {
       "name": "the changed bit is forgotten",
       "file": "src/challenge/which-proofs-pass.ts",
-      "artifactSha256": "1ef78ef1444b6a8302fd809bb844eb9188c2601d3755f0351422d5d2450294c2",
+      "artifactSha256": "fd06443f95dd326d64b6a7935a6a37610d2fe961086b47230e1a0cbaca77ee26",
       "failedTest": "reproduces every proof that was worked out by hand, with the real verifier"
     },
     {
       "name": "the size of the group is wrong",
       "file": "src/challenge/which-proofs-pass.ts",
-      "artifactSha256": "179eaa39bbceaf8d321129134622c890b107913d79a0ffaad4444afff4af35ec",
+      "artifactSha256": "52eff06bc46455eb68e4f7a3ebad3aeac24e5f341a7610f757915c1dc2f38f07",
       "failedTest": "reproduces every proof that was worked out by hand, with the real verifier"
     }
   ],

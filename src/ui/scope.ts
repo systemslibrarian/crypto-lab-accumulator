@@ -27,8 +27,8 @@ export function mountScope(root: HTMLElement): void {
   notReal.appendChild(el('h3', { text: 'Toy — and why' }))
   notReal.appendChild(
     list([
-      'The modulus is 512 bits. RSA-512 was factored in 1999 and falls in hours today. It is this small so every exponentiation on the page finishes instantly; a realistic 3072-bit modulus is roughly two hundred times slower.',
-      'This page knows p and q, because it generated them. Soundness of an RSA accumulator requires that nobody does. The forgery panel demonstrates exactly what that costs.',
+      'The modulus is 512 bits. RSA-512 was factored in 1999 and falls in hours today. It is this small so every exponentiation on the page finishes instantly; with a realistic 3072-bit modulus the same exponentiation is up to about 36 times slower, and up to about 200 times slower when the exponent is as long as the modulus.',
+      'This page knows p and q, because they are shipped with it, or because your browser generated them in the panel above. Soundness of an RSA accumulator requires that nobody does. The forgery panel demonstrates exactly what that costs.',
       'Prime representatives are 64 bits, so a birthday collision is only about 2³² work — and a collision is a forgery. Real systems use around 256 bits.',
       'Nothing here is constant-time or side-channel hardened. It does not need to be — every input is public — but do not lift this code.',
       'There is no network, no server and no persistence. The set lives in this tab and dies with it.',

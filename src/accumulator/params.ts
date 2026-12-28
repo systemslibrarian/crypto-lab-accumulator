@@ -7,7 +7,7 @@
  * safe primes before it can show you anything.
  *
  * 512 bits is FAR below any security threshold — RSA-512 was factored in 1999
- * and today falls in hours on a laptop. It is chosen so that every
+ * and today falls in hours on rented cloud machines. It is chosen so that every
  * exponentiation on this page finishes in under a millisecond. The page says
  * this out loud; the "generate fresh parameters" exhibit runs the real
  * safe-prime search in your browser so you can see what the real cost is.

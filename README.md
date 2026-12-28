@@ -23,7 +23,7 @@ The construction is the RSA accumulator lineage, implemented rather than describ
   from the Bézout identity `a·u + b·x = 1`, verified as `A^a · d^x ≡ g (mod N)`.
 
 **Security model.** Soundness rests on the **Strong RSA assumption** *and* on nobody knowing the
-factorisation of `N`. This page knows the factorisation, because this page generated it — and the
+factorisation of `N`. This page knows the factorisation, because `p` and `q` are shipped with it — and the
 forgery panel demonstrates precisely what that buys an attacker. Elements are represented by 64-bit
 primes and the modulus is 512 bits. Both are chosen so every operation finishes instantly in a tab.
 
@@ -118,8 +118,9 @@ systems proving a credential is not revoked.
 - **Witness holders cannot be kept up to date.** In the immediate-update RSA model demonstrated here,
   cached witnesses can become stale when the digest changes. If clients cannot keep proofs current,
   the logarithmic refetch of a Merkle path may be a simpler operational story.
-- **The set is small.** At realistic parameters the accumulator's proofs only become smaller than a
-  Merkle tree's somewhere past a few thousand elements. The comparison panel plots where.
+- **The set is small.** At realistic parameters the accumulator's membership proofs only become smaller
+  than a Merkle tree's somewhere past a few thousand elements. Its absence proofs are smaller from about
+  a hundred elements, because the Merkle tree needs two paths for those. The comparison panel plots where.
 
 ## Live Demo
 
@@ -265,8 +266,9 @@ All timings on the shipped 512-bit modulus with 64-bit representatives, measured
 | Accumulate 1,000 elements from scratch | ~1 s, dominated by hash-to-prime |
 | Generate a fresh 512-bit modulus | typically 0.1–3 s; safe primes are rare |
 
-A realistic 3072-bit modulus is roughly two hundred times slower per exponentiation, which is why
-the shipped parameters are a toy. The panel that generates parameters in your browser lets you feel
+With a realistic 3072-bit modulus an exponentiation is up to about 36 times slower when the exponent
+keeps its size, and up to about 200 times slower when the exponent is as long as the modulus. That is
+why the shipped parameters are a toy. The panel that generates parameters in your browser lets you feel
 the real cost of the safe-prime search.
 
 ## Further reading

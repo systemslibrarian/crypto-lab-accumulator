@@ -185,7 +185,7 @@ export function mountForge(root: HTMLElement): void {
           lhsLabel: 'w^e mod N',
           rhsLabel: 'digest A',
           explain:
-            'This works. An element that was never added is now "in the set" — because the verifier only checks w^e = A, and any divisor of u satisfies that. Baric and Pfitzmann fixed it in 1997 by requiring every element to map to a PRIME, which is why hash-to-prime exists on this page. The map is the defence; the verifier cannot be it.',
+            'This works. An element that was never added is now "in the set" — because the verifier only checks w^e = A, and any divisor of u satisfies that. Baric and Pfitzmann fixed it in 1997 by requiring every element to map to a PRIME, which is why hash-to-prime exists on this page. The map is the defence. A verifier that works out e from the label itself, or tests that e is prime, refuses this number. The verifier on this page checks only the equation.',
           facts: [
             ['Fake element', `${l1} × ${l2}`],
             ['e (composite)', fake.toString()],
@@ -223,7 +223,7 @@ export function mountForge(root: HTMLElement): void {
           lhsLabel: 'w^e mod N',
           rhsLabel: 'digest A',
           explain:
-            'This also works, and it always will. Knowing p and q means knowing the group order, which means being able to take e-th roots of anything — so the holder of the trapdoor can mint a membership witness for any element at all, and a matching non-membership witness for anything they have not "added". Soundness rests entirely on nobody having this. Your browser has it, because your browser generated it.',
+            'This also works, and it always will. Knowing p and q means knowing the group order, which means being able to take e-th roots of anything — so the holder of the trapdoor can mint a membership witness for any element at all, and a non-membership witness for any element too, even for a real member. Soundness rests entirely on nobody having this. Your browser has it, because p and q are part of the parameters of this page.',
           facts: [
             ['Target', target],
             ['Group order known', 'yes — p′·q′'],
@@ -444,7 +444,7 @@ export function mountForge(root: HTMLElement): void {
           'li',
           {},
           el('strong', { text: `${byReason('contract')} accepted — the input contract was bypassed. ` }),
-          'A composite representative satisfies w^e = A even though nothing was added. Nothing the verifier can check stops this; hash-to-prime is the defence, and it lives before the verifier.',
+          'A composite representative satisfies w^e = A even though nothing was added. The equation alone cannot stop this. Hash-to-prime is the defence, and it must be applied before the equation is checked.',
         ),
         el(
           'li',

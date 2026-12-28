@@ -10,8 +10,8 @@
  *
  * Honesty note that this panel exists to make: the accumulator does NOT win
  * everything. At this page's toy 512-bit modulus a Merkle root is half the size
- * of the digest, and at realistic parameters the accumulator's proofs are only
- * smaller once the set passes a few thousand elements. The chart shows exactly
+ * of the digest, and at realistic parameters the accumulator's membership proofs
+ * are only smaller once the set passes a few thousand elements. The chart shows exactly
  * where the lines cross instead of hiding it.
  */
 
@@ -389,7 +389,7 @@ export function mountCompare(root: HTMLElement): void {
       ['Delete one element', 'recompute over the set, or 1 exponentiation with the trapdoor', 'rebuild the path'],
       ['Cached proofs against the new digest', 'may be stale — refresh for the current set', 'may be stale — refetch a current path'],
       ['Set must be ordered', 'no', 'yes, for absence proofs'],
-      ['What a proof reveals', 'nothing beyond the claim', 'one boundary member or two bracketing members for absence'],
+      ['What a proof reveals', 'no other member by name, but an absence proof gives away u mod x', 'one boundary member or two bracketing members for absence'],
       ['Security assumption', 'Strong RSA', 'collision-resistant hash'],
       ['Trusted setup', 'required — whoever knows p, q forges anything', 'none'],
       ['Post-quantum', 'No. Quantum computers exist. Fault tolerance limits errors. Q-Day here also requires the capacity to compromise keys of the size used in practice.', 'yes, with a suitable hash'],
@@ -470,8 +470,9 @@ export function mountCompare(root: HTMLElement): void {
         {},
         'On this page the accumulator digest is 64 bytes and a Merkle root is 32 — the Merkle ',
         'tree is smaller. Switch the chart to realistic parameters and the accumulator digest ',
-        'becomes 384 bytes, and its proofs only overtake Merkle proofs somewhere past a few ',
-        'thousand elements. Constant-size beats logarithmic eventually, but "eventually" is a ',
+        'becomes 384 bytes, and its membership proofs only overtake Merkle proofs somewhere past ',
+        'a few thousand elements. Its absence proofs are ahead from about a hundred elements, ',
+        'because the Merkle tree needs two paths for those. Constant-size beats logarithmic eventually, but "eventually" is a ',
         'real number and it is worth knowing it.',
       ),
       el(
@@ -480,7 +481,7 @@ export function mountCompare(root: HTMLElement): void {
         'Where the accumulator is unambiguously better is the ',
         el('em', { text: 'shape' }),
         ' of the non-membership answer: one small proof, no ordering requirement on the set, ',
-        'nothing leaked about other members, and a verifier that never has to reason about ',
+        'no other member shown, and a verifier that never has to reason about ',
         'adjacency. Where it is unambiguously worse is everything around it: a trusted setup, ',
         'a number-theoretic assumption instead of a hash, no post-quantum story, and witnesses ',
         'that every holder must keep updated.',

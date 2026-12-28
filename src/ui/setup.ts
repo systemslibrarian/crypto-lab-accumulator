@@ -151,7 +151,7 @@ export function mountSetup(root: HTMLElement): void {
       ),
       el('p', {
         class: 'note',
-        text: 'On size: 512 bits was factored in 1999. Anything real needs 3072 bits or more, which makes every exponentiation on this page roughly two hundred times slower — the reason the shipped modulus is a toy.',
+        text: 'On size: 512 bits was factored in 1999. Anything real needs 3072 bits or more, which makes an exponentiation up to about 36 times slower when the exponent keeps its size, and up to about 200 times slower when the exponent is as long as the modulus. That is the reason the shipped modulus is a toy.',
       }),
       refs([SOURCES.bbf]),
     ),
