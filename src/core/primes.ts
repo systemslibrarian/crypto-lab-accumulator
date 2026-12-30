@@ -17,7 +17,11 @@
 
 import { modPow, randBelow, bitLength } from './bigint'
 
-/** Primes below 1000 — trial division kills ~92% of odd candidates for free. */
+/**
+ * Primes below 1000 — trial division removes about 84% of odd candidates for
+ * free (about 92% of all integers; the product of (1 - 1/p) over the odd
+ * primes below 1000 is about 0.162).
+ */
 export const SMALL_PRIMES: readonly bigint[] = (() => {
   const sieve = new Uint8Array(1000).fill(1)
   sieve[0] = sieve[1] = 0
